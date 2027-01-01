@@ -132,8 +132,8 @@ host IP는 guest에서 `bcdedit /dbgsettings net hostip:...`로 KDNET을 설정�
 ## Installation
 
 ```powershell
-git clone https://github.com/uzhaoy/26_KD-MCP.git
-cd 26_KD-MCP
+git clone https://github.com/uzhaoy/kd-mcp.git
+cd kd-mcp
 .\scripts\install.ps1
 ```
 
@@ -176,7 +176,7 @@ kd:
 
 이 MCP 서버는 stdio 기반 로컬 MCP 서버로 실행됩니다.
 
-아래 예시는 레포지토리를 `C:\tools\26_KD-MCP`에 설치했다고 가정합니다. 실제 경로에 맞게 수정해야 합니다.
+아래 예시는 레포지토리를 `C:\tools\kd-mcp`에 설치했다고 가정합니다. 실제 경로에 맞게 수정해야 합니다.
 
 ### Claude Code
 
@@ -184,8 +184,8 @@ Claude Code에서 프로젝트 단위로 등록하려면 프로젝트 루트에�
 
 ```powershell
 claude mcp add kd `
-  --env KD_MCP_CONFIG="C:\tools\26_KD-MCP\config.yaml" `
-  -- "C:\tools\26_KD-MCP\.venv\Scripts\kd-mcp.exe"
+  --env KD_MCP_CONFIG="C:\tools\kd-mcp\config.yaml" `
+  -- "C:\tools\kd-mcp\.venv\Scripts\kd-mcp.exe"
 ```
 
 사용자 전체 설정으로 등록하고 싶다면 Claude Code의 MCP scope 옵션을 사용하여 user scope로 추가합니다.
@@ -193,8 +193,8 @@ claude mcp add kd `
 ```powershell
 claude mcp add kd `
   --scope user `
-  --env KD_MCP_CONFIG="C:\tools\26_KD-MCP\config.yaml" `
-  -- "C:\tools\26_KD-MCP\.venv\Scripts\kd-mcp.exe"
+  --env KD_MCP_CONFIG="C:\tools\kd-mcp\config.yaml" `
+  -- "C:\tools\kd-mcp\.venv\Scripts\kd-mcp.exe"
 ```
 
 수동으로 `.mcp.json`을 사용하는 경우에는 다음처럼 작성할 수 있습니다.
@@ -203,9 +203,9 @@ claude mcp add kd `
 {
   "mcpServers": {
     "kd": {
-      "command": "C:\\tools\\26_KD-MCP\\.venv\\Scripts\\kd-mcp.exe",
+      "command": "C:\\tools\\kd-mcp\\.venv\\Scripts\\kd-mcp.exe",
       "env": {
-        "KD_MCP_CONFIG": "C:\\tools\\26_KD-MCP\\config.yaml"
+        "KD_MCP_CONFIG": "C:\\tools\\kd-mcp\\config.yaml"
       }
     }
   }
@@ -228,8 +228,8 @@ Windows 기준 설정 파일 위치 예시는 다음과 같습니다.
 
 ```toml
 [mcp_servers.kd]
-command = "C:\\tools\\26_KD-MCP\\.venv\\Scripts\\kd-mcp.exe"
-env = { KD_MCP_CONFIG = "C:\\tools\\26_KD-MCP\\config.yaml" }
+command = "C:\\tools\\kd-mcp\\.venv\\Scripts\\kd-mcp.exe"
+env = { KD_MCP_CONFIG = "C:\\tools\\kd-mcp\\config.yaml" }
 ```
 
 Codex CLI를 다시 시작한 뒤 MCP tool 목록에서 `kd` 서버가 보이는지 확인합니다.
