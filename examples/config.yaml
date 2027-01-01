@@ -1,20 +1,37 @@
 # Copy this file to config.yaml and edit it.
 # Set KD_MCP_CONFIG to the full path of your config.yaml.
+# All values below are placeholders (RFC 5737 192.0.2.0/24 documentation range). Replace with your lab's.
 
 kd:
   kd_exe: "C:\\Program Files (x86)\\Windows Kits\\10\\Debuggers\\x64\\kd.exe"
   symbol_path: "srv*C:\\symbols*https://msdl.microsoft.com/download/symbols"
   default_transport: "net"
-  default_port: 50000
-  default_key: "1.2.3.4"
+  # Fixed target table. Every tool takes target=<name>; there is no global "selected" target,
+  # so parallel agents can debug different VMs at the same time.
+  # kdnet_port/key are configured on the guest (the winrm-mcp kdnet: section of the matching per-VM config).
+  # server_port is the host-side `kd.exe -server` remoting port. All kdnet_port/server_port values must be
+  # unique across targets and must not collide with the legacy ports 50000 / 50055.
+  targets:
+    target1:
+      host: "192.0.2.10"
+      kdnet_port: 50501
+      key: "9.8.7.6"
+      server_port: 50601
+    target2:
+      host: "192.0.2.11"
+      kdnet_port: 50502
+      key: "5.6.7.8"
+      server_port: 50602
   state_file: "C:\\mcp-state\\kd-session.json"
   startup_timeout_sec: 30
   command_timeout_sec: 60
   output_tail_chars: 200000
-  auto_initial_break: false
+  auto_initial_break: true
   # When the target is broken into KD, the guest kernel/network stack is paused.
   # resume_for_winrm and continue_go send 'g' and then wait this many seconds before returning.
   continue_wait_sec: 5.0
+  # Legacy single-server settings: server_state_file is only read (reported as "legacy"); its parent
+  # directory is the state dir for the per-target files. The top-level server_port is no longer used by targets.
   server_port: 50055
   remote_server: "127.0.0.1"
   server_state_file: "C:\\mcp-state\\kd-server.json"
